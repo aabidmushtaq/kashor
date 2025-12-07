@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Koshur Dairy Farm – Fresh Dairy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7fdf9;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #166534;
+    }
+    .store-info {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #065f46;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .card h3 {
+      margin: 5px 0;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .price {
+      font-weight: bold;
+      margin: 8px 0;
+    }
+    button {
+      background: #22c55e;
+      color: #022c22;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .cart {
+      max-width: 900px;
+      margin: 25px auto;
+      background: #022c22;
+      color: #fff;
+      padding: 15px;
+      border-radius: 12px;
+    }
+    .cart h2 {
+      margin-top: 0;
+    }
+    .cart-item {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .checkout {
+      margin-top: 10px;
+      background: #25d366;
+      color: #022c22;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Koshur Dairy Farm</h1>
+<div class="store-info">
+  Fresh Milk & Dairy Products 🥛<br>
+  Free home delivery in nearby areas
+</div>
+
+<div class="products">
+  <div class="card">
+    <h3>Fresh Cow Milk (1L)</h3>
+    <p>Pure & fresh cow milk</p>
+    <div class="price">₹60</div>
+    <button onclick="addItem('Fresh Cow Milk 1L',60)">Add</button>
+  </div>
+
+  <div class="card">
+    <h3>Buffalo Milk (1L)</h3>
+    <p>Thick & creamy milk</p>
+    <div class="price">₹75</div>
+    <button onclick="addItem('Buffalo Milk 1L',75)">Add</button>
+  </div>
+
+  <div class="card">
+    <h3>Homemade Curd (500g)</h3>
+    <p>Natural & thick curd</p>
+    <div class="price">₹40</div>
+    <button onclick="addItem('Curd 500g',40)">Add</button>
+  </div>
+
+  <div class="card">
+    <h3>Chocolate Milk (200ml)</h3>
+    <p>Kids favourite drink</p>
+    <div class="price">₹35</div>
+    <button onclick="addItem('Chocolate Milk 200ml',35)">Add</button>
+  </div>
+</div>
+
+<div class="cart">
+  <h2>Your Order</h2>
+  <div id="cartItems">No items added</div>
+  <strong>Total: ₹<span id="total">0</span></strong><br><br>
+  <button class="checkout" onclick="checkout()">Order on WhatsApp</button>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "917051787872"; // ✅ YOUR NUMBER
+  let cart = [];
+  let total = 0;
+
+  function addItem(name, price) {
+    cart.push({name, price});
+    total += price;
+    renderCart();
+  }
+
+  function renderCart() {
+    let cartDiv = document.getElementById("cartItems");
+    if (cart.length === 0) {
+      cartDiv.innerHTML = "No items added";
+      document.getElementById("total").innerText = 0;
+      return;
+    }
+    cartDiv.innerHTML = "";
+    cart.forEach(item => {
+      cartDiv.innerHTML += `<div class="cart-item">• ${item.name} – ₹${item.price}</div>`;
+    });
+    document.getElementById("total").innerText = total;
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Please add items first");
+      return;
+    }
+    let message = "New order from Koshur Dairy Farm:%0A%0A";
+    cart.forEach(item => {
+      message += `• ${item.name} – ₹${item.price}%0A`;
+    });
+    message += `%0ATotal: ₹${total}%0A`;
+    message += "%0APlease share your address & delivery time.";
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+  }
+</script>
+
+</body>
+</html>
